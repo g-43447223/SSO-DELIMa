@@ -9,6 +9,7 @@
  *  2. Dalam kod asal, tukar nama fungsi:   function doGet(e)  ->  function doGetAsal(e)
  *     (Jika ada function doPost(e), tukar juga kepada doPostAsal(e).)
  *  3. Tambah fail baharu bernama "Kunci" dan tampal SEMUA kod ini.
+ *     Tambah juga fail "Semak" (Semak.gs) untuk semakan ID oleh ibu bapa.
  *  4. Pilih fungsi "tetapkanKodBaharu" di bar atas, klik Run.
  *     Buka "Execution log" -> salin KOD_GURU dan KOD_ADMIN yang dipaparkan.
  *  5. Deploy > Manage deployments > (deployment sedia ada) > ikon pensel >
@@ -28,6 +29,11 @@ function doGet(e) {
 }
 
 function doPost(e) {
+  // Semakan ID oleh ibu bapa (semak.html): tanpa kod akses, satu rekod sahaja. Lihat Semak.gs.
+  var badan = {};
+  try { badan = JSON.parse((e && e.postData && e.postData.contents) || '{}'); } catch (err) {}
+  if (badan && badan.action === 'semak') return jsonKunci_(semakIdParent_(badan.mykid));
+
   var semakan = semakKod_(e);
   if (semakan) return semakan;
   if (typeof doPostAsal !== 'function') return jsonKunci_({ error: 'not_supported' });
