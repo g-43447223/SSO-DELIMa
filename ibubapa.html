@@ -1,202 +1,366 @@
 <!DOCTYPE html>
-<html lang="ms" class="dark">
+<html lang="ms">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Hub Ibu Bapa DELIMa - SK Pulau Indah</title>
-  <meta name="description" content="Semak ID DELIMa anak, reset kata laluan dan panduan log masuk Google Classroom untuk ibu bapa SK Pulau Indah.">
-  <meta name="theme-color" content="#1d4ed8">
-  <meta property="og:title" content="Hub Ibu Bapa DELIMa - SK Pulau Indah">
-  <meta property="og:description" content="Semak ID DELIMa anak, reset kata laluan dan panduan log masuk.">
-  <meta property="og:image" content="https://g-43447223.github.io/SSO-DELIMa/LOGO-SEKOLAH.png">
-  <link rel="icon" href="icon-192.png">
-  <link rel="apple-touch-icon" href="icon-192.png">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hub Ibu Bapa DELIMa - SK Pulau Indah</title>
+<meta name="description" content="Semak ID DELIMa anak, reset kata laluan dan panduan log masuk Google Classroom untuk ibu bapa SK Pulau Indah.">
+<meta name="theme-color" content="#14b8a6">
+<meta property="og:title" content="Hub Ibu Bapa DELIMa - SK Pulau Indah">
+<meta property="og:description" content="Semak ID DELIMa anak, reset kata laluan dan panduan log masuk.">
+<meta property="og:image" content="https://g-43447223.github.io/SSO-DELIMa/LOGO-SEKOLAH.png">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+@property --c { syntax: "<color>"; inherits: true; initial-value: #14b8a6; }
+:root { --c: #14b8a6; --ink: #eef2ff; --navy: #070b1d; }
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; min-height: 100vh; color: var(--ink); background: var(--navy); overflow-x: hidden;
+  font-family: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; transition: --c .7s ease; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; }
+[hidden] { display: none !important; }
 
-  <script src="https://cdn.tailwindcss.com/3.4.16"></script>
-  <script src="https://unpkg.com/lucide@0.460.0"></script>
-  <script>
-    tailwind.config = { darkMode: 'class' };
-    (function () {
-      const saved = localStorage.getItem('theme');
-      const dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
-      document.documentElement.classList.toggle('dark', dark);
-    })();
-  </script>
-  <style>
-    .glass-card { background: rgba(255,255,255,.8); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,.6); }
-    .dark .glass-card { background: rgba(15,23,42,.85); border: 1px solid rgba(255,255,255,.1); }
-    .glass-panel-blue { background: linear-gradient(135deg, rgba(30,64,175,.9), rgba(37,99,235,.95)); backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,.2); }
-    details > summary { list-style: none; }
-    details > summary::-webkit-details-marker { display: none; }
-    details[open] .chev { transform: rotate(180deg); }
-  </style>
+.bg { position: fixed; inset: 0; z-index: -1; overflow: hidden;
+  background:
+    radial-gradient(120% 70% at 50% -10%, color-mix(in srgb, var(--c) 55%, transparent), transparent 60%),
+    radial-gradient(60% 50% at 100% 60%, color-mix(in srgb, var(--c) 30%, transparent), transparent 70%),
+    radial-gradient(60% 50% at 0% 80%, color-mix(in srgb, var(--c) 22%, transparent), transparent 70%),
+    linear-gradient(180deg, #0a1033 0%, var(--navy) 70%); }
+.bg .grid { position: absolute; inset: -2px;
+  background-image: linear-gradient(color-mix(in srgb, var(--c) 22%, transparent) 1px, transparent 1px),
+                    linear-gradient(90deg, color-mix(in srgb, var(--c) 22%, transparent) 1px, transparent 1px);
+  background-size: 44px 44px; opacity: .55;
+  -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 30%, #000 20%, transparent 75%);
+          mask-image: radial-gradient(ellipse 80% 60% at 50% 30%, #000 20%, transparent 75%); }
+.bg .swoosh { position: absolute; left: -20%; right: -20%; height: 260px; border-radius: 50%;
+  border-top: 2px solid color-mix(in srgb, var(--c) 70%, #fff 10%); filter: drop-shadow(0 0 18px var(--c)); opacity: .35; }
+.bg .swoosh.a { top: 52vh; transform: rotate(-8deg); }
+.bg .swoosh.b { top: 62vh; transform: rotate(6deg); opacity: .2; }
+
+.glass { background: linear-gradient(135deg, rgba(255,255,255,.16), rgba(255,255,255,.04) 60%, rgba(255,255,255,.08));
+  -webkit-backdrop-filter: blur(18px) saturate(170%); backdrop-filter: blur(18px) saturate(170%);
+  border: 1px solid rgba(255,255,255,.22);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.45), inset 0 -1px 0 rgba(255,255,255,.06), 0 12px 36px rgba(0,0,0,.35); }
+
+.topbar { max-width: 1080px; margin: 0 auto; padding: 1rem 1.1rem .4rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.brand { display: flex; align-items: center; gap: .7rem; min-width: 0; }
+.brand > div { min-width: 0; }
+.brand img { width: 46px; height: 46px; object-fit: contain; filter: drop-shadow(0 4px 10px rgba(0,0,0,.4)); flex: none; }
+.brand b { display: block; font-size: 1.02rem; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.brand small { display: block; font-size: .74rem; color: #c7d2fe; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.icon-btn { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; cursor: pointer; flex: none; }
+.icon-btn svg { width: 22px; height: 22px; }
+
+main { max-width: 1080px; margin: 0 auto; padding: 0 1rem; }
+.hero { text-align: center; padding-top: .6rem; }
+.eyebrow { margin: 0; font-size: .82rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: color-mix(in srgb, var(--c) 45%, #fff); }
+.title { margin: .25rem 0 0; font-size: clamp(1.9rem, 7.5vw, 3.4rem); font-weight: 800; letter-spacing: -.03em; line-height: 1.05;
+  text-shadow: 0 6px 30px color-mix(in srgb, var(--c) 60%, transparent); }
+.tukar { animation: masuk .45s ease both; }
+@keyframes masuk { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+.carousel { position: relative; margin-top: .4rem; }
+.track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; overscroll-behavior-x: contain; }
+.track::-webkit-scrollbar { display: none; }
+.slide { flex: 0 0 100%; scroll-snap-align: center; scroll-snap-stop: always; padding: 1.2rem .5rem 1rem; }
+.stage { position: relative; height: clamp(260px, 60vw, 400px); max-width: 720px; margin: 0 auto; display: grid; place-items: center; }
+.halo { position: absolute; width: 78%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, color-mix(in srgb, var(--sc) 55%, transparent), transparent 65%); filter: blur(6px); }
+.ring { position: absolute; width: min(70%, 320px); aspect-ratio: 1; border-radius: 50%; border: 1.5px dashed color-mix(in srgb, var(--sc) 60%, #fff 20%); opacity: .45; animation: putar 40s linear infinite; }
+@keyframes putar { to { transform: rotate(360deg); } }
+.orb { position: relative; z-index: 1; width: min(52vw, 240px); aspect-ratio: 1; border-radius: 50%; display: grid; place-items: center;
+  background: radial-gradient(circle at 30% 25%, rgba(255,255,255,.55), transparent 40%),
+              radial-gradient(circle at 50% 60%, color-mix(in srgb, var(--sc) 85%, #fff 5%), color-mix(in srgb, var(--sc) 55%, #000 25%));
+  border: 6px solid #fff; box-shadow: 0 0 60px color-mix(in srgb, var(--sc) 70%, transparent), 0 20px 40px rgba(0,0,0,.45); }
+.orb span { font-size: min(25vw, 116px); line-height: 1; filter: drop-shadow(0 8px 14px rgba(0,0,0,.35)); }
+.qr { position: relative; z-index: 1; width: min(52vw, 230px); aspect-ratio: 1; border-radius: 26px; background: #fff; padding: 12px;
+  border: 6px solid #fff; box-shadow: 0 0 60px color-mix(in srgb, var(--sc) 70%, transparent), 0 20px 40px rgba(0,0,0,.45); }
+.qr img { width: 100%; height: 100%; display: block; }
+
+.sw { position: absolute; z-index: 2; }
+.sw::before { content: ""; position: absolute; inset: -38% -45%; z-index: -1; border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--sc) 80%, #fff 20%) 1.3px, transparent 1.9px) 0 0 / 8px 8px;
+  -webkit-mask-image: radial-gradient(circle, #000 25%, transparent 68%); mask-image: radial-gradient(circle, #000 25%, transparent 68%); opacity: .75; }
+.st { display: block; font-size: clamp(38px, 9vw, 66px); line-height: 1; user-select: none; animation: apung 5s ease-in-out infinite;
+  filter: drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff) drop-shadow(0 3px 0 #fff) drop-shadow(0 -3px 0 #fff) drop-shadow(0 10px 12px rgba(0,0,0,.45)); }
+.p1 { left: 4%; top: 6%; } .p1 .st { transform: rotate(-12deg); }
+.p2 { right: 5%; top: 2%; } .p2 .st { transform: rotate(10deg); animation-delay: -1.2s; }
+.p3 { left: 7%; bottom: 8%; } .p3 .st { transform: rotate(8deg); animation-delay: -2.4s; }
+.p4 { right: 6%; bottom: 4%; } .p4 .st { transform: rotate(-9deg); animation-delay: -3.6s; }
+@keyframes apung { 50% { translate: 0 -8px; } }
+
+.nav { position: absolute; top: 50%; z-index: 3; width: 46px; height: 46px; margin-top: -23px; border-radius: 50%; display: none; place-items: center; cursor: pointer; }
+.nav svg { width: 22px; height: 22px; }
+.nav.prev { left: 0; } .nav.next { right: 0; }
+.nav[disabled] { opacity: .25; cursor: default; }
+@media (min-width: 760px) { .nav { display: grid; } }
+
+.tabs-wrap { display: flex; justify-content: center; max-width: 100%; }
+.tabs { position: relative; display: flex; gap: .15rem; padding: .35rem; border-radius: 999px; overflow-x: auto; scrollbar-width: none; max-width: 100%; }
+.tabs::-webkit-scrollbar { display: none; }
+.tab { position: relative; z-index: 1; flex: none; border: 0; background: none; cursor: pointer; padding: .62rem 1.05rem; border-radius: 999px;
+  font-weight: 700; font-size: .9rem; color: #dbe4ff; white-space: nowrap; }
+.tab[aria-selected="true"] { color: #fff; }
+.tab-ind { position: absolute; z-index: 0; top: .35rem; bottom: .35rem; left: 0; width: 0; border-radius: 999px;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--c) 85%, #fff 15%), color-mix(in srgb, var(--c) 80%, #000 15%));
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.55), 0 6px 20px color-mix(in srgb, var(--c) 60%, transparent);
+  transition: left .45s cubic-bezier(.3,1.3,.5,1), width .45s cubic-bezier(.3,1.3,.5,1); }
+
+.panel { margin: 1.3rem auto 0; max-width: 960px; border-radius: 28px; padding: 1.3rem 1.2rem 1.4rem;
+  background: linear-gradient(160deg, color-mix(in srgb, var(--c) 26%, rgba(255,255,255,.08)), rgba(255,255,255,.04)); }
+.panel-head { display: flex; align-items: center; gap: .85rem; }
+.panel-ikon { width: 52px; height: 52px; border-radius: 16px; display: grid; place-items: center; font-size: 1.7rem; flex: none;
+  background: color-mix(in srgb, var(--c) 55%, #0b1023); border: 2px solid rgba(255,255,255,.75); }
+.panel h2 { margin: 0; font-size: 1.25rem; font-weight: 800; }
+.panel-sub { margin: .1rem 0 0; font-size: .85rem; color: color-mix(in srgb, var(--c) 35%, #fff); font-weight: 600; }
+.desc { margin: .9rem 0 1.1rem; line-height: 1.6; color: #e0e7ff; font-size: .96rem; }
+.desc strong { color: #fff; }
+.apps { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); gap: .7rem; }
+.app { display: flex; align-items: center; gap: .75rem; padding: .8rem .85rem; border-radius: 18px; cursor: pointer; text-align: left; width: 100%;
+  background: rgba(7, 11, 29, .45); border: 1px solid color-mix(in srgb, var(--c) 45%, rgba(255,255,255,.12)); transition: transform .18s, background .18s; }
+.app:hover, .app:focus-visible { transform: translateY(-2px); background: color-mix(in srgb, var(--c) 22%, rgba(7,11,29,.5)); outline: none; }
+.app.utama { background: linear-gradient(160deg, color-mix(in srgb, var(--c) 80%, #fff 8%), color-mix(in srgb, var(--c) 60%, #000 20%)); border-color: rgba(255,255,255,.5); }
+.app .ai { width: 44px; height: 44px; border-radius: 13px; display: grid; place-items: center; font-size: 1.45rem; flex: none; background: #fff; box-shadow: 0 4px 12px rgba(0,0,0,.25); }
+.app b { display: block; font-size: .95rem; }
+.app small { display: block; font-size: .78rem; color: #dbe4ff; margin-top: .1rem; }
+.app .anak { margin-left: auto; opacity: .7; flex: none; }
+.langkah { margin: .9rem 0 1.1rem; padding: 0; list-style: none; display: grid; gap: .45rem; counter-reset: l; }
+.langkah li { position: relative; padding: .55rem .7rem .55rem 2.7rem; border-radius: 14px; background: rgba(255,255,255,.06); font-size: .9rem; line-height: 1.5; color: #e0e7ff; }
+.langkah li::before { counter-increment: l; content: counter(l); position: absolute; left: .6rem; top: .5rem; width: 1.55rem; height: 1.55rem; border-radius: 50%;
+  display: grid; place-items: center; font-weight: 800; font-size: .8rem; background: var(--c); color: #fff; }
+
+.faq { display: grid; gap: .5rem; margin-top: .9rem; }
+.faq details { border-radius: 16px; background: rgba(7,11,29,.4); border: 1px solid rgba(255,255,255,.1); }
+.faq summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: .6rem; padding: .8rem .9rem; font-weight: 700; font-size: .93rem; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; margin-left: auto; font-size: 1.3rem; line-height: 1; color: color-mix(in srgb, var(--c) 40%, #fff); transition: transform .25s; }
+.faq details[open] summary::after { transform: rotate(45deg); }
+.faq p { margin: 0; padding: 0 .9rem .9rem; font-size: .9rem; line-height: 1.6; color: #e0e7ff; }
+.faq p a { text-decoration: underline; color: #fff; }
+
+.foot { margin-top: 2.5rem; padding: 2rem 1.2rem 2.4rem; text-align: center;
+  background: linear-gradient(180deg, transparent, color-mix(in srgb, var(--c) 24%, #050816) 35%); border-top: 1px solid color-mix(in srgb, var(--c) 35%, transparent); }
+.dev { display: inline-flex; align-items: center; gap: .6rem; padding: .4rem .9rem .4rem .4rem; border-radius: 999px; margin-bottom: .8rem; text-align: left; }
+.dev img { width: 34px; height: 34px; border-radius: 50%; object-fit: cover; }
+.dev small { display: block; font-size: .6rem; letter-spacing: .12em; text-transform: uppercase; color: #a5b4fc; font-weight: 700; }
+.dev b { font-size: .88rem; }
+.foot p { margin: .3rem 0; font-size: .8rem; color: #c7d2fe; }
+@media (min-width: 760px) { .brand img { width: 54px; height: 54px; } .panel { padding: 1.6rem 1.7rem 1.8rem; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+</style>
 </head>
-<body class="bg-slate-100 dark:bg-slate-950 text-slate-800 dark:text-slate-100 min-h-screen font-sans transition-colors duration-300 flex flex-col relative overflow-x-hidden">
+<body>
+<div class="bg" aria-hidden="true"><div class="grid"></div><div class="swoosh a"></div><div class="swoosh b"></div></div>
 
-  <div class="fixed -top-24 -left-24 w-96 h-96 bg-blue-500/20 rounded-full blur-3xl pointer-events-none"></div>
-  <div class="fixed -bottom-24 -right-24 w-96 h-96 bg-indigo-500/20 rounded-full blur-3xl pointer-events-none"></div>
+<header class="topbar">
+  <a class="brand" href="#mula" id="homeLink" aria-label="Kembali ke permulaan">
+    <img src="LOGO-SEKOLAH.png" alt="Logo SK Pulau Indah">
+    <div><b>Hub Ibu Bapa DELIMa</b><small>SK Pulau Indah</small></div>
+  </a>
+  <a class="icon-btn glass" href="https://g-43447223.github.io/delimaskpi/" aria-label="Ke Hub DELIMa SKPI">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3.2 2.5 11h2.7v9.3h5.3v-6h3v6h5.3V11h2.7z"/></svg>
+  </a>
+</header>
 
-  <!-- Header -->
-  <header class="w-full max-w-5xl mx-auto px-4 py-4 flex items-center justify-between z-10">
-    <div class="flex items-center gap-3">
-      <img src="LOGO-SEKOLAH.png" alt="Logo SKPI" class="w-10 h-10 object-contain drop-shadow">
-      <div>
-        <h1 class="font-bold text-base sm:text-lg leading-tight tracking-wide text-blue-700 dark:text-blue-400">HUB IBU BAPA DELIMa</h1>
-        <p class="text-xs text-slate-500 dark:text-slate-400 font-medium">SK Pulau Indah</p>
+<main>
+  <section class="hero" aria-label="Carousel urusan DELIMa">
+    <p class="eyebrow" id="eyebrow">&nbsp;</p>
+    <h1 class="title" id="title">Hub Ibu Bapa</h1>
+    <div class="carousel" aria-roledescription="carousel">
+      <button class="nav prev glass" id="prev" type="button" aria-label="Slaid sebelum"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg></button>
+      <div class="track" id="track" tabindex="0">
+        <article class="slide" data-id="mula" data-c="#14b8a6" data-eyebrow="Selamat datang" data-tajuk="Hub Ibu Bapa" data-tab="Mula" data-ikon="👨‍👩‍👧" role="group" aria-roledescription="slaid" aria-label="Mula">
+          <div class="stage"><div class="halo"></div><div class="ring"></div><div class="orb"><span>👨‍👩‍👧</span></div>
+            <span class="sw p1" aria-hidden="true"><span class="st">📱</span></span><span class="sw p2" aria-hidden="true"><span class="st">🎒</span></span>
+            <span class="sw p3" aria-hidden="true"><span class="st">💙</span></span><span class="sw p4" aria-hidden="true"><span class="st">⭐</span></span></div>
+        </article>
+        <article class="slide" data-id="semak" data-c="#3b82f6" data-eyebrow="Langkah 1" data-tajuk="Semak ID Anak" data-tab="Semak ID" data-ikon="🪪" role="group" aria-roledescription="slaid" aria-label="Semak ID">
+          <div class="stage"><div class="halo"></div><div class="ring"></div><div class="orb"><span>🪪</span></div>
+            <span class="sw p1" aria-hidden="true"><span class="st">🔍</span></span><span class="sw p2" aria-hidden="true"><span class="st">🧒</span></span>
+            <span class="sw p3" aria-hidden="true"><span class="st">🔢</span></span><span class="sw p4" aria-hidden="true"><span class="st">✅</span></span></div>
+        </article>
+        <article class="slide" data-id="reset" data-c="#f59e0b" data-eyebrow="Langkah 2" data-tajuk="Lupa Kata Laluan" data-tab="Kata Laluan" data-ikon="🔑" role="group" aria-roledescription="slaid" aria-label="Kata Laluan">
+          <div class="stage"><div class="halo"></div><div class="ring"></div><div class="orb"><span>🔑</span></div>
+            <span class="sw p1" aria-hidden="true"><span class="st">🤖</span></span><span class="sw p2" aria-hidden="true"><span class="st">💬</span></span>
+            <span class="sw p3" aria-hidden="true"><span class="st">🔒</span></span><span class="sw p4" aria-hidden="true"><span class="st">✨</span></span></div>
+        </article>
+        <article class="slide" data-id="masuk" data-c="#10b981" data-eyebrow="Langkah 3" data-tajuk="Log Masuk Classroom" data-tab="Log Masuk" data-ikon="🎓" role="group" aria-roledescription="slaid" aria-label="Log Masuk">
+          <div class="stage"><div class="halo"></div><div class="ring"></div><div class="orb"><span>🎓</span></div>
+            <span class="sw p1" aria-hidden="true"><span class="st">📚</span></span><span class="sw p2" aria-hidden="true"><span class="st">💻</span></span>
+            <span class="sw p3" aria-hidden="true"><span class="st">✏️</span></span><span class="sw p4" aria-hidden="true"><span class="st">📱</span></span></div>
+        </article>
+        <article class="slide" data-id="soalan" data-c="#8b5cf6" data-eyebrow="Ada pertanyaan?" data-tajuk="Soalan Lazim" data-tab="Soalan" data-ikon="💬" role="group" aria-roledescription="slaid" aria-label="Soalan Lazim">
+          <div class="stage"><div class="halo"></div><div class="ring"></div><div class="orb"><span>💬</span></div>
+            <span class="sw p1" aria-hidden="true"><span class="st">❓</span></span><span class="sw p2" aria-hidden="true"><span class="st">💡</span></span>
+            <span class="sw p3" aria-hidden="true"><span class="st">🙋</span></span><span class="sw p4" aria-hidden="true"><span class="st">📌</span></span></div>
+        </article>
+        <article class="slide" data-id="kongsi" data-c="#ec4899" data-eyebrow="Bantu ibu bapa lain" data-tajuk="Kongsi Hub Ini" data-tab="Kongsi" data-ikon="📲" role="group" aria-roledescription="slaid" aria-label="Kongsi">
+          <div class="stage"><div class="halo"></div><div class="ring"></div><div class="qr"><img src="qr-ibubapa.png" alt="Kod QR Hub Ibu Bapa"></div>
+            <span class="sw p1" aria-hidden="true"><span class="st">💚</span></span><span class="sw p2" aria-hidden="true"><span class="st">📣</span></span>
+            <span class="sw p3" aria-hidden="true"><span class="st">🔗</span></span><span class="sw p4" aria-hidden="true"><span class="st">👨‍👩‍👦</span></span></div>
+        </article>
+      </div>
+      <button class="nav next glass" id="next" type="button" aria-label="Slaid seterusnya"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></button>
+    </div>
+    <div class="tabs-wrap"><nav class="tabs glass" id="tabs" role="tablist" aria-label="Pilih urusan"><span class="tab-ind" id="tabInd"></span></nav></div>
+  </section>
+
+  <section class="panel glass" id="panel" aria-live="polite">
+    <div class="panel-head"><span class="panel-ikon" id="panelIkon"></span><div><h2 id="panelTajuk"></h2><p class="panel-sub" id="panelSub"></p></div></div>
+
+    <div data-panel="mula">
+      <p class="desc">Semua urusan DELIMa anak di satu tempat. Leret kad di atas atau pilih terus di bawah. <strong>Tiada log masuk atau aplikasi perlu dipasang.</strong></p>
+      <div class="apps">
+        <button class="app" type="button" data-pergi="semak"><span class="ai">🪪</span><span><b>Semak ID DELIMa Anak</b><small>Guna No. MyKid anak</small></span></button>
+        <button class="app" type="button" data-pergi="reset"><span class="ai">🔑</span><span><b>Lupa Kata Laluan</b><small>Reset melalui bot Telegram</small></span></button>
+        <button class="app" type="button" data-pergi="masuk"><span class="ai">🎓</span><span><b>Log Masuk Classroom</b><small>Panduan langkah demi langkah</small></span></button>
+        <button class="app" type="button" data-pergi="soalan"><span class="ai">💬</span><span><b>Soalan Lazim</b><small>Jawapan masalah biasa</small></span></button>
       </div>
     </div>
-    <div class="flex items-center gap-3">
-      <div class="hidden sm:flex items-center gap-2.5 bg-white/50 dark:bg-slate-800/50 backdrop-blur px-3 py-1.5 rounded-full border border-slate-200 dark:border-slate-700 text-xs shadow-sm">
-        <img src="304.png" alt="Sir Fahmi Rahim" class="w-7 h-7 rounded-full object-cover border border-blue-500/50">
-        <div class="flex flex-col text-left leading-tight">
-          <span class="text-[9px] uppercase tracking-wider text-slate-500 dark:text-slate-400 font-semibold">DEVELOPED BY</span>
-          <span class="font-bold text-slate-700 dark:text-slate-200">Sir Fahmi Rahim</span>
-        </div>
-      </div>
-      <button id="themeToggle" type="button" aria-label="Tukar tema" class="p-2.5 rounded-full bg-white/80 dark:bg-slate-800/80 backdrop-blur border border-slate-200 dark:border-slate-700 hover:bg-slate-200 dark:hover:bg-slate-700 transition">
-        <i id="themeIcon" data-lucide="moon" class="w-4 h-4 text-slate-700"></i>
-      </button>
+
+    <div data-panel="semak" hidden>
+      <p class="desc">ID DELIMa ialah akaun rasmi KPM anak, berakhir dengan <strong>@moe-dl.edu.my</strong>. Semak ID anak dengan <strong>No. MyKid (12 digit)</strong>.</p>
+      <div class="apps"><a class="app utama" href="semak.html"><span class="ai">🔍</span><span><b>Semak ID sekarang</b><small>Masukkan No. MyKid anak</small></span><span class="anak">➜</span></a></div>
     </div>
-  </header>
 
-  <main class="w-full max-w-5xl mx-auto px-4 py-4 z-10 flex-1 space-y-5">
+    <div data-panel="reset" hidden>
+      <ol class="langkah">
+        <li>Tekan butang di bawah untuk buka <strong>bot Telegram sekolah</strong>.</li>
+        <li>Ikut arahan dalam bot untuk mohon reset kata laluan.</li>
+        <li><strong>Catat kata laluan baharu</strong> di tempat selamat supaya tidak terlupa lagi.</li>
+      </ol>
+      <div class="apps"><a class="app utama" href="https://t.me/Sistem_ID_DELIMa_SKPI_bot" target="_blank" rel="noopener"><span class="ai">🤖</span><span><b>Buka Bot Telegram</b><small>Permohonan reset kata laluan</small></span><span class="anak">➜</span></a></div>
+    </div>
 
-    <!-- Sambutan -->
-    <section class="glass-panel-blue rounded-2xl shadow-2xl p-6 sm:p-8 text-white">
-      <p class="text-[10px] uppercase tracking-widest text-blue-200 font-semibold">Selamat datang, ibu bapa</p>
-      <h2 class="text-xl sm:text-2xl font-bold mt-1">Semua urusan DELIMa anak di satu tempat</h2>
-      <p class="text-sm text-blue-100 mt-2 max-w-2xl">Semak ID DELIMa anak, reset kata laluan dan ikut panduan log masuk ke Google Classroom. Tiada log masuk atau aplikasi perlu dipasang.</p>
-    </section>
-
-    <!-- Tindakan utama -->
-    <section aria-label="Tindakan utama" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-      <a href="semak.html" class="glass-card rounded-2xl p-5 shadow-lg hover:ring-2 hover:ring-blue-500 transition flex items-start gap-4">
-        <span class="shrink-0 w-12 h-12 rounded-xl bg-blue-500/15 border border-blue-500/30 flex items-center justify-center"><i data-lucide="id-card" class="w-6 h-6 text-blue-500"></i></span>
-        <span>
-          <span class="block font-bold text-slate-800 dark:text-white">Semak ID DELIMa Anak</span>
-          <span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">Masukkan No. MyKid anak untuk lihat ID DELIMa.</span>
-        </span>
-      </a>
-      <a href="https://t.me/Sistem_ID_DELIMa_SKPI_bot" target="_blank" rel="noopener" class="glass-card rounded-2xl p-5 shadow-lg hover:ring-2 hover:ring-amber-500 transition flex items-start gap-4">
-        <span class="shrink-0 w-12 h-12 rounded-xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center"><i data-lucide="key-round" class="w-6 h-6 text-amber-500"></i></span>
-        <span>
-          <span class="block font-bold text-slate-800 dark:text-white">Lupa Kata Laluan</span>
-          <span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">Buat permohonan reset melalui bot Telegram sekolah.</span>
-        </span>
-      </a>
-      <a href="panduan.html" class="glass-card rounded-2xl p-5 shadow-lg hover:ring-2 hover:ring-emerald-500 transition flex items-start gap-4">
-        <span class="shrink-0 w-12 h-12 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center"><i data-lucide="book-open-check" class="w-6 h-6 text-emerald-500"></i></span>
-        <span>
-          <span class="block font-bold text-slate-800 dark:text-white">Panduan Log Masuk</span>
-          <span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">Langkah demi langkah: Google Classroom di telefon dan Portal DELIMa.</span>
-        </span>
-      </a>
-      <div class="glass-card rounded-2xl p-5 shadow-lg flex items-start gap-4">
-        <span class="shrink-0 w-12 h-12 rounded-xl bg-indigo-500/15 border border-indigo-500/30 flex items-center justify-center"><i data-lucide="log-in" class="w-6 h-6 text-indigo-500"></i></span>
-        <span class="flex-1">
-          <span class="block font-bold text-slate-800 dark:text-white">Log Masuk Terus</span>
-          <span class="mt-2 grid grid-cols-2 gap-2">
-            <a href="https://classroom.google.com/" target="_blank" rel="noopener" class="py-2 px-2 bg-slate-800 hover:bg-slate-700 text-slate-100 font-semibold text-xs rounded-lg border border-slate-700/50 flex items-center justify-center gap-1.5"><i data-lucide="book-open" class="w-3.5 h-3.5 text-emerald-400"></i> Classroom</a>
-            <a href="https://d3.delima.edu.my/landing" target="_blank" rel="noopener" class="py-2 px-2 bg-slate-800 hover:bg-slate-700 text-slate-100 font-semibold text-xs rounded-lg border border-slate-700/50 flex items-center justify-center gap-1.5"><i data-lucide="layout-grid" class="w-3.5 h-3.5 text-blue-400"></i> DELIMa</a>
-          </span>
-        </span>
+    <div data-panel="masuk" hidden>
+      <p class="desc">Log masuk dengan <strong>ID DELIMa anak</strong>, bukan Gmail peribadi. Ikut panduan bergambar jika ini kali pertama.</p>
+      <div class="apps">
+        <a class="app utama" href="panduan.html"><span class="ai">🧭</span><span><b>Panduan Bergambar</b><small>Telefon &amp; komputer</small></span><span class="anak">➜</span></a>
+        <a class="app" href="https://classroom.google.com/" target="_blank" rel="noopener"><span class="ai">📚</span><span><b>Google Classroom</b><small>Kelas &amp; tugasan anak</small></span><span class="anak">↗</span></a>
+        <a class="app" href="https://d3.delima.edu.my/landing" target="_blank" rel="noopener"><span class="ai">🌐</span><span><b>Portal DELIMa</b><small>Semua aplikasi pembelajaran</small></span><span class="anak">↗</span></a>
       </div>
-    </section>
+    </div>
 
-    <!-- Soalan lazim -->
-    <section class="glass-card rounded-2xl shadow-2xl p-6 sm:p-8">
-      <h2 class="text-lg font-bold text-slate-800 dark:text-white flex items-center gap-2"><i data-lucide="circle-help" class="w-5 h-5 text-blue-500"></i> Soalan Lazim</h2>
-      <div class="mt-4 divide-y divide-slate-200 dark:divide-slate-800">
-
-        <details class="py-3 group">
-          <summary class="flex items-center justify-between cursor-pointer font-semibold text-sm">Apa itu ID DELIMa?<i data-lucide="chevron-down" class="chev w-4 h-4 transition"></i></summary>
-          <p class="mt-2 text-sm text-slate-600 dark:text-slate-300">Akaun rasmi KPM untuk setiap murid. Ia berbentuk e-mel yang berakhir dengan <strong>@moe-dl.edu.my</strong>. ID ini digunakan untuk log masuk ke Google Classroom, Portal DELIMa, Canva, AINS (NILAM) dan aplikasi pembelajaran lain.</p>
-        </details>
-
-        <details class="py-3 group">
-          <summary class="flex items-center justify-between cursor-pointer font-semibold text-sm">Bolehkah anak guna akaun Gmail sendiri?<i data-lucide="chevron-down" class="chev w-4 h-4 transition"></i></summary>
-          <p class="mt-2 text-sm text-slate-600 dark:text-slate-300">Tidak. Kelas Google Classroom sekolah hanya boleh disertai dengan <strong>ID DELIMa</strong>. Akaun Gmail peribadi tidak akan dapat masuk ke kelas.</p>
-        </details>
-
-        <details class="py-3 group">
-          <summary class="flex items-center justify-between cursor-pointer font-semibold text-sm">Saya tidak tahu kata laluan anak.<i data-lucide="chevron-down" class="chev w-4 h-4 transition"></i></summary>
-          <p class="mt-2 text-sm text-slate-600 dark:text-slate-300">Buat permohonan reset melalui <a href="https://t.me/Sistem_ID_DELIMa_SKPI_bot" target="_blank" rel="noopener" class="text-blue-600 dark:text-blue-400 underline">bot Telegram sekolah</a> dan ikut arahan di dalam bot. <strong>Catat kata laluan baharu</strong> di tempat selamat supaya tidak terlupa lagi.</p>
-        </details>
-
-        <details class="py-3 group">
-          <summary class="flex items-center justify-between cursor-pointer font-semibold text-sm">Telefon saya sudah ada akaun Gmail saya. Macam mana?<i data-lucide="chevron-down" class="chev w-4 h-4 transition"></i></summary>
-          <p class="mt-2 text-sm text-slate-600 dark:text-slate-300">Tiada masalah. Dalam aplikasi Classroom, tekan gambar profil di penjuru atas, kemudian pilih <strong>Tambah akaun lain</strong> (<em>Add another account</em>) dan log masuk dengan ID DELIMa anak. Lihat <a href="panduan.html#masalah" class="text-blue-600 dark:text-blue-400 underline">panduan</a>.</p>
-        </details>
-
-        <details class="py-3 group">
-          <summary class="flex items-center justify-between cursor-pointer font-semibold text-sm">Saya ada lebih daripada seorang anak di SKPI.<i data-lucide="chevron-down" class="chev w-4 h-4 transition"></i></summary>
-          <p class="mt-2 text-sm text-slate-600 dark:text-slate-300">Setiap anak ada ID DELIMa sendiri. Tambah setiap ID sebagai akaun berasingan dalam aplikasi Classroom, dan tukar akaun dengan menekan gambar profil.</p>
-        </details>
-
-        <details class="py-3 group">
-          <summary class="flex items-center justify-between cursor-pointer font-semibold text-sm">Kelas tidak muncul dalam Classroom.<i data-lucide="chevron-down" class="chev w-4 h-4 transition"></i></summary>
-          <p class="mt-2 text-sm text-slate-600 dark:text-slate-300">Pastikan anda log masuk dengan ID DELIMa (bukan Gmail). Jika masih tiada, minta <strong>kod kelas</strong> daripada guru, kemudian tekan butang <strong>+</strong> dan pilih <strong>Sertai kelas</strong> (<em>Join class</em>).</p>
-        </details>
-
-        <details class="py-3 group">
-          <summary class="flex items-center justify-between cursor-pointer font-semibold text-sm">Rekod anak tidak dijumpai semasa semakan ID.<i data-lucide="chevron-down" class="chev w-4 h-4 transition"></i></summary>
-          <p class="mt-2 text-sm text-slate-600 dark:text-slate-300">Semak semula 12 digit No. MyKid. Murid baharu atau murid pindah masuk mungkin belum didaftarkan. Sila maklumkan kepada guru kelas.</p>
-        </details>
-
-        <details class="py-3 group">
-          <summary class="flex items-center justify-between cursor-pointer font-semibold text-sm">Siapa yang perlu saya hubungi?<i data-lucide="chevron-down" class="chev w-4 h-4 transition"></i></summary>
-          <p class="mt-2 text-sm text-slate-600 dark:text-slate-300">Hubungi <strong>guru kelas</strong> anak terlebih dahulu. Masalah teknikal yang tidak dapat diselesaikan akan dirujuk kepada Penyelaras ICT / DELIMa sekolah.</p>
-        </details>
+    <div data-panel="soalan" hidden>
+      <div class="faq">
+        <details><summary>Apa itu ID DELIMa?</summary><p>Akaun rasmi KPM untuk setiap murid, berbentuk e-mel yang berakhir dengan <strong>@moe-dl.edu.my</strong>. Ia digunakan untuk Google Classroom, Portal DELIMa, Canva, AINS (NILAM) dan aplikasi pembelajaran lain.</p></details>
+        <details><summary>Bolehkah anak guna akaun Gmail sendiri?</summary><p>Tidak. Kelas Google Classroom sekolah hanya boleh disertai dengan <strong>ID DELIMa</strong>.</p></details>
+        <details><summary>Saya tidak tahu kata laluan anak.</summary><p>Buat permohonan reset melalui <a href="https://t.me/Sistem_ID_DELIMa_SKPI_bot" target="_blank" rel="noopener">bot Telegram sekolah</a>. <strong>Catat kata laluan baharu</strong> di tempat selamat.</p></details>
+        <details><summary>Telefon saya sudah ada akaun Gmail saya.</summary><p>Tiada masalah. Dalam aplikasi Classroom, tekan gambar profil di penjuru atas, pilih <strong>Tambah akaun lain</strong> dan log masuk dengan ID DELIMa anak. Lihat <a href="panduan.html#masalah">panduan</a>.</p></details>
+        <details><summary>Saya ada lebih daripada seorang anak di SKPI.</summary><p>Setiap anak ada ID DELIMa sendiri. Tambah setiap ID sebagai akaun berasingan dalam Classroom, dan tukar akaun dengan menekan gambar profil.</p></details>
+        <details><summary>Kelas tidak muncul dalam Classroom.</summary><p>Pastikan anda log masuk dengan ID DELIMa (bukan Gmail). Jika masih tiada, minta <strong>kod kelas</strong> daripada guru, tekan <strong>+</strong> dan pilih <strong>Sertai kelas</strong>.</p></details>
+        <details><summary>Rekod anak tidak dijumpai semasa semakan ID.</summary><p>Semak semula 12 digit No. MyKid. Murid baharu atau pindah masuk mungkin belum didaftarkan. Sila maklumkan kepada guru kelas.</p></details>
+        <details><summary>Siapa yang perlu saya hubungi?</summary><p>Hubungi <strong>guru kelas</strong> anak dahulu. Masalah teknikal akan dirujuk kepada Penyelaras ICT / DELIMa sekolah.</p></details>
       </div>
-    </section>
+    </div>
 
-    <!-- Kongsi -->
-    <section class="glass-card rounded-2xl shadow-2xl p-6 sm:p-8 grid grid-cols-1 sm:grid-cols-[auto,1fr] gap-5 items-center">
-      <img src="qr-ibubapa.png" alt="Kod QR Hub Ibu Bapa" class="w-36 h-36 mx-auto rounded-xl bg-white p-2 border border-slate-200">
-      <div class="text-center sm:text-left">
-        <h2 class="font-bold text-slate-800 dark:text-white">Kongsi dengan ibu bapa lain</h2>
-        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Imbas kod QR, atau kongsi pautan ini dalam group WhatsApp kelas.</p>
-        <div class="mt-3 flex flex-col sm:flex-row gap-2">
-          <a id="btnWA" href="#" target="_blank" rel="noopener" class="py-2.5 px-4 bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-xs rounded-xl flex items-center justify-center gap-2"><i data-lucide="message-circle" class="w-4 h-4"></i> Kongsi di WhatsApp</a>
-          <button id="btnSalinLink" type="button" class="py-2.5 px-4 bg-blue-500/10 hover:bg-blue-500/20 border border-blue-300/40 dark:border-blue-700/60 text-blue-700 dark:text-blue-300 font-semibold text-xs rounded-xl flex items-center justify-center gap-2"><i data-lucide="link" class="w-4 h-4"></i> <span id="btnSalinLinkLabel">Salin Pautan</span></button>
-        </div>
+    <div data-panel="kongsi" hidden>
+      <p class="desc">Imbas kod QR di atas, atau kongsi pautan ini dalam group WhatsApp kelas.</p>
+      <div class="apps">
+        <a class="app utama" id="btnWA" href="#" target="_blank" rel="noopener"><span class="ai">💬</span><span><b>Kongsi di WhatsApp</b><small>Hantar ke group kelas</small></span><span class="anak">↗</span></a>
+        <button class="app" id="btnSalin" type="button"><span class="ai">🔗</span><span><b id="salinLabel">Salin Pautan</b><small>Tampal di mana-mana</small></span></button>
       </div>
-    </section>
-  </main>
+    </div>
+  </section>
+</main>
 
-  <footer class="w-full text-center py-4 text-xs text-slate-500 dark:text-slate-400 z-10 px-4">
-    <p>Inisiatif SK Pulau Indah untuk ibu bapa. Bukan aplikasi rasmi KPM.</p>
-    <p class="mt-1">Hub Akses Digital dibangunkan oleh <span class="font-semibold text-slate-700 dark:text-slate-300">Sir Fahmi Rahim</span></p>
-  </footer>
+<footer class="foot">
+  <div class="dev glass"><img src="304.png" alt=""><span><small>Developed by</small><b>Sir Fahmi Rahim</b></span></div>
+  <p>Inisiatif SK Pulau Indah untuk ibu bapa. Bukan aplikasi rasmi KPM.</p>
+</footer>
 
-  <script>
-    const PAUTAN = 'https://g-43447223.github.io/SSO-DELIMa/ibubapa.html';
-    const $ = id => document.getElementById(id);
+<script>
+(function () {
+  const PAUTAN = 'https://g-43447223.github.io/SSO-DELIMa/ibubapa.html';
+  const $ = s => document.querySelector(s);
+  const track = $('#track'), tabs = $('#tabs');
+  const slaid = [...track.querySelectorAll('.slide')];
+  const panel = [...document.querySelectorAll('[data-panel]')];
+  let aktif = -1, kunci = null, kunciT = 0;
 
-    function kemasIkonTema() {
-      const dark = document.documentElement.classList.contains('dark');
-      const ikon = $('themeIcon');
-      ikon.setAttribute('data-lucide', dark ? 'sun' : 'moon');
-      ikon.setAttribute('class', dark ? 'w-4 h-4 text-amber-400' : 'w-4 h-4 text-slate-700');
-      if (window.lucide) lucide.createIcons();
-    }
-    $('themeToggle').addEventListener('click', () => {
-      const dark = document.documentElement.classList.toggle('dark');
-      localStorage.setItem('theme', dark ? 'dark' : 'light');
-      kemasIkonTema();
+  const tabEl = slaid.map((s, i) => {
+    s.id = 'slaid-' + s.dataset.id;
+    s.style.setProperty('--sc', s.dataset.c);
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'tab'; b.textContent = s.dataset.tab;
+    b.setAttribute('role', 'tab'); b.setAttribute('aria-controls', s.id);
+    b.addEventListener('click', () => pergi(i));
+    tabs.append(b);
+    return b;
+  });
+
+  function letakInd(segera) {
+    const tb = tabEl[aktif], ind = $('#tabInd');
+    if (!tb) return;
+    ind.style.left = tb.offsetLeft + 'px'; ind.style.width = tb.offsetWidth + 'px';
+    tabs.scrollTo({ left: tb.offsetLeft - (tabs.clientWidth - tb.offsetWidth) / 2, behavior: segera ? 'instant' : 'smooth' });
+  }
+
+  function tetapAktif(i, paksa) {
+    i = Math.max(0, Math.min(slaid.length - 1, i));
+    if (i === aktif && !paksa) return;
+    aktif = i;
+    const d = slaid[i].dataset;
+    document.body.style.setProperty('--c', d.c);
+    document.querySelector('meta[name="theme-color"]').content = d.c;
+    $('#eyebrow').textContent = d.eyebrow; $('#title').textContent = d.tajuk;
+    $('#panelIkon').textContent = d.ikon; $('#panelTajuk').textContent = d.tajuk; $('#panelSub').textContent = d.eyebrow;
+    panel.forEach(p => { p.hidden = p.dataset.panel !== d.id; });
+    [$('#eyebrow'), $('#title'), $('#panel')].forEach(n => { n.classList.remove('tukar'); void n.offsetWidth; n.classList.add('tukar'); });
+    tabEl.forEach((b, k) => { b.setAttribute('aria-selected', k === i ? 'true' : 'false'); b.tabIndex = k === i ? 0 : -1; });
+    letakInd(paksa);
+    $('#prev').disabled = i === 0; $('#next').disabled = i === slaid.length - 1;
+    history.replaceState(null, '', '#' + d.id);
+  }
+
+  function pergi(i) {
+    i = Math.max(0, Math.min(slaid.length - 1, i));
+    kunci = i; clearTimeout(kunciT); kunciT = setTimeout(() => { kunci = null; }, 900);
+    track.scrollTo({ left: i * track.clientWidth, behavior: 'smooth' });
+    tetapAktif(i);
+  }
+  const indeks = id => slaid.findIndex(s => s.dataset.id === id);
+
+  let raf = 0;
+  track.addEventListener('scroll', () => {
+    cancelAnimationFrame(raf);
+    raf = requestAnimationFrame(() => {
+      const i = Math.round(track.scrollLeft / track.clientWidth);
+      if (kunci !== null) { if (i !== kunci) return; kunci = null; }
+      tetapAktif(i);
     });
-    kemasIkonTema();
+  }, { passive: true });
+  $('#prev').addEventListener('click', () => pergi(aktif - 1));
+  $('#next').addEventListener('click', () => pergi(aktif + 1));
+  [tabs, track].forEach(n => n.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight') { e.preventDefault(); pergi(aktif + 1); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); pergi(aktif - 1); }
+  }));
+  document.querySelectorAll('[data-pergi]').forEach(b => b.addEventListener('click', () => {
+    pergi(indeks(b.dataset.pergi));
+    $('.hero').scrollIntoView({ behavior: 'smooth' });
+  }));
+  $('#homeLink').addEventListener('click', e => { e.preventDefault(); pergi(0); });
+  window.addEventListener('resize', () => { track.scrollTo({ left: aktif * track.clientWidth, behavior: 'instant' }); letakInd(true); });
 
-    $('btnWA').href = 'https://wa.me/?text=' + encodeURIComponent(
-      'Hub Ibu Bapa DELIMa SK Pulau Indah: semak ID DELIMa anak, reset kata laluan & panduan log masuk Classroom.\n' + PAUTAN);
+  $('#btnWA').href = 'https://wa.me/?text=' + encodeURIComponent(
+    'Hub Ibu Bapa DELIMa SK Pulau Indah: semak ID DELIMa anak, reset kata laluan & panduan log masuk Classroom.\n' + PAUTAN);
+  $('#btnSalin').addEventListener('click', () => {
+    if (!navigator.clipboard) return;
+    navigator.clipboard.writeText(PAUTAN).then(() => {
+      $('#salinLabel').textContent = 'Pautan disalin!';
+      setTimeout(() => { $('#salinLabel').textContent = 'Salin Pautan'; }, 2000);
+    }).catch(() => {});
+  });
 
-    $('btnSalinLink').addEventListener('click', () => {
-      const label = $('btnSalinLinkLabel');
-      if (navigator.clipboard) navigator.clipboard.writeText(PAUTAN).then(() => {
-        label.textContent = 'Pautan disalin!';
-        setTimeout(() => label.textContent = 'Salin Pautan', 2000);
-      }).catch(() => {});
-    });
-  </script>
+  const mula = Math.max(0, indeks(decodeURIComponent(location.hash.slice(1))));
+  requestAnimationFrame(() => { track.scrollTo({ left: mula * track.clientWidth, behavior: 'instant' }); tetapAktif(mula, true); });
+  if (document.fonts) document.fonts.ready.then(() => letakInd(true));
+})();
+</script>
 </body>
 </html>
