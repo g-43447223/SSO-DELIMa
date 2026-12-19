@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="ms" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hub Ibu Bapa DELIMa - SK Pulau Indah</title>
+  <meta name="description" content="Semak ID DELIMa anak, reset kata laluan dan panduan log masuk Google Classroom untuk ibu bapa SK Pulau Indah.">
+  <meta name="theme-color" content="#1d4ed8">
+  <meta property="og:title" content="Hub Ibu Bapa DELIMa - SK Pulau Indah">
+  <meta property="og:description" content="Semak ID DELIMa anak, reset kata laluan dan panduan log masuk.">
+  <meta property="og:image" content="https://g-43447223.github.io/SSO-DELIMa/LOGO-SEKOLAH.png">
+  <link rel="icon" href="icon-192.png">
+  <link rel="apple-touch-icon" href="icon-192.png">
+
+  <script src="https://cdn.tailwindcss.com/3.4.16"></script>
+  <script src="https://unpkg.com/lucide@0.460.0"></script>
+  <script>
+    tailwind.config = { darkMode: 'class' };
+    (function () {
+      const saved = localStorage.getItem('theme');
+      const dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.classList.toggle('dark', dark);
+    })();
+  </script>
+  <style>
+    .glass-card { background: rgba(255,255,255,.8); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,.6); }
+    .dark .glass-card { background: rgba(15,23,42,.85); border: 1px solid rgba(255,255,255,.1); }
+    .glass-panel-blue { background: linear-gradient(135deg, rgba(30,64,175,.9), rgba(37,99,235,.95)); backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,.2); }
+    details > summary { list-style: none; }
+    details > summary::-webkit-details-marker { display: none; }
+    details[open] .chev { transform: rotate(180deg); }
+  </style>
+</head>
+<body class="bg-slate-100 dark:bg-slate-950 text-slate-800 dark:text-slate-100 min-h-screen font-sans transition-colors duration-300 flex flex-col relative overflow-x-hidden">
+
+  <div class="fixed -top-24 -left-24 w-96 h-96 bg-blue-500/20 rounded-full blur-3xl pointer-events-none"></div>
+  <div class="fixed -bottom-24 -right-24 w-96 h-96 bg-indigo-500/20 rounded-full blur-3xl pointer-events-none"></div>
+
+  <!-- Header -->
+  <header class="w-full max-w-5xl mx-auto px-4 py-4 flex items-center justify-between z-10">
+    <div class="flex items-center gap-3">
+      <img src="LOGO-SEKOLAH.png" alt="Logo SKPI" class="w-10 h-10 object-contain drop-shadow">
+      <div>
+        <h1 class="font-bold text-base sm:text-lg leading-tight tracking-wide text-blue-700 dark:text-blue-400">HUB IBU BAPA DELIMa</h1>
+        <p class="text-xs text-slate-500 dark:text-slate-400 font-medium">SK Pulau Indah</p>
+      </div>
+    </div>
+    <div class="flex items-center gap-3">
+      <div class="hidden sm:flex items-center gap-2.5 bg-white/50 dark:bg-slate-800/50 backdrop-blur px-3 py-1.5 rounded-full border border-slate-200 dark:border-slate-700 text-xs shadow-sm">
+        <img src="304.png" alt="Sir Fahmi Rahim" class="w-7 h-7 rounded-full object-cover border border-blue-500/50">
+        <div class="flex flex-col text-left leading-tight">
+          <span class="text-[9px] uppercase tracking-wider text-slate-500 dark:text-slate-400 font-semibold">DEVELOPED BY</span>
+          <span class="font-bold text-slate-700 dark:text-slate-200">Sir Fahmi Rahim</span>
+        </div>
+      </div>
+      <button id="themeToggle" type="button" aria-label="Tukar tema" class="p-2.5 rounded-full bg-white/80 dark:bg-slate-800/80 backdrop-blur border border-slate-200 dark:border-slate-700 hover:bg-slate-200 dark:hover:bg-slate-700 transition">
+        <i id="themeIcon" data-lucide="moon" class="w-4 h-4 text-slate-700"></i>
+      </button>
+    </div>
+  </header>
+
+  <main class="w-full max-w-5xl mx-auto px-4 py-4 z-10 flex-1 space-y-5">
+
+    <!-- Sambutan -->
+    <section class="glass-panel-blue rounded-2xl shadow-2xl p-6 sm:p-8 text-white">
+      <p class="text-[10px] uppercase tracking-widest text-blue-200 font-semibold">Selamat datang, ibu bapa</p>
+      <h2 class="text-xl sm:text-2xl font-bold mt-1">Semua urusan DELIMa anak di satu tempat</h2>
+      <p class="text-sm text-blue-100 mt-2 max-w-2xl">Semak ID DELIMa anak, reset kata laluan dan ikut panduan log masuk ke Google Classroom. Tiada log masuk atau aplikasi perlu dipasang.</p>
+    </section>
+
+    <!-- Tindakan utama -->
+    <section aria-label="Tindakan utama" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+      <a href="semak.html" class="glass-card rounded-2xl p-5 shadow-lg hover:ring-2 hover:ring-blue-500 transition flex items-start gap-4">
+        <span class="shrink-0 w-12 h-12 rounded-xl bg-blue-500/15 border border-blue-500/30 flex items-center justify-center"><i data-lucide="id-card" class="w-6 h-6 text-blue-500"></i></span>
+        <span>
+          <span class="block font-bold text-slate-800 dark:text-white">Semak ID DELIMa Anak</span>
+          <span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">Masukkan No. MyKid anak untuk lihat ID DELIMa.</span>
+        </span>
+      </a>
+      <a href="https://t.me/Sistem_ID_DELIMa_SKPI_bot" target="_blank" rel="noopener" class="glass-card rounded-2xl p-5 shadow-lg hover:ring-2 hover:ring-amber-500 transition flex items-start gap-4">
+        <span class="shrink-0 w-12 h-12 rounded-xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center"><i data-lucide="key-round" class="w-6 h-6 text-amber-500"></i></span>
+        <span>
+          <span class="block font-bold text-slate-800 dark:text-white">Lupa Kata Laluan</span>
+          <span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">Buat permohonan reset melalui bot Telegram sekolah.</span>
+        </span>
+      </a>
+      <a href="panduan.html" class="glass-card rounded-2xl p-5 shadow-lg hover:ring-2 hover:ring-emerald-500 transition flex items-start gap-4">
+        <span class="shrink-0 w-12 h-12 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center"><i data-lucide="book-open-check" class="w-6 h-6 text-emerald-500"></i></span>
+        <span>
+          <span class="block font-bold text-slate-800 dark:text-white">Panduan Log Masuk</span>
+          <span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">Langkah demi langkah: Google Classroom di telefon dan Portal DELIMa.</span>
+        </span>
+      </a>
+      <div class="glass-card rounded-2xl p-5 shadow-lg flex items-start gap-4">
+        <span class="shrink-0 w-12 h-12 rounded-xl bg-indigo-500/15 border border-indigo-500/30 flex items-center justify-center"><i data-lucide="log-in" class="w-6 h-6 text-indigo-500"></i></span>
+        <span class="flex-1">
+          <span class="block font-bold text-slate-800 dark:text-white">Log Masuk Terus</span>
+          <span class="mt-2 grid grid-cols-2 gap-2">
+            <a href="https://classroom.google.com/" target="_blank" rel="noopener" class="py-2 px-2 bg-slate-800 hover:bg-slate-700 text-slate-100 font-semibold text-xs rounded-lg border border-slate-700/50 flex items-center justify-center gap-1.5"><i data-lucide="book-open" class="w-3.5 h-3.5 text-emerald-400"></i> Classroom</a>
+            <a href="https://d3.delima.edu.my/landing" target="_blank" rel="noopener" class="py-2 px-2 bg-slate-800 hover:bg-slate-700 text-slate-100 font-semibold text-xs rounded-lg border border-slate-700/50 flex items-center justify-center gap-1.5"><i data-lucide="layout-grid" class="w-3.5 h-3.5 text-blue-400"></i> DELIMa</a>
+          </span>
+        </span>
+      </div>
+    </section>
+
+    <!-- Soalan lazim -->
+    <section class="glass-card rounded-2xl shadow-2xl p-6 sm:p-8">
+      <h2 class="text-lg font-bold text-slate-800 dark:text-white flex items-center gap-2"><i data-lucide="circle-help" class="w-5 h-5 text-blue-500"></i> Soalan Lazim</h2>
+      <div class="mt-4 divide-y divide-slate-200 dark:divide-slate-800">
+
+        <details class="py-3 group">
+          <summary class="flex items-center justify-between cursor-pointer font-semibold text-sm">Apa itu ID DELIMa?<i data-lucide="chevron-down" class="chev w-4 h-4 transition"></i></summary>
+          <p class="mt-2 text-sm text-slate-600 dark:text-slate-300">Akaun rasmi KPM untuk setiap murid. Ia berbentuk e-mel yang berakhir dengan <strong>@moe-dl.edu.my</strong>. ID ini digunakan untuk log masuk ke Google Classroom, Portal DELIMa, Canva, AINS (NILAM) dan aplikasi pembelajaran lain.</p>
+        </details>
+
+        <details class="py-3 group">
+          <summary class="flex items-center justify-between cursor-pointer font-semibold text-sm">Bolehkah anak guna akaun Gmail sendiri?<i data-lucide="chevron-down" class="chev w-4 h-4 transition"></i></summary>
+          <p class="mt-2 text-sm text-slate-600 dark:text-slate-300">Tidak. Kelas Google Classroom sekolah hanya boleh disertai dengan <strong>ID DELIMa</strong>. Akaun Gmail peribadi tidak akan dapat masuk ke kelas.</p>
+        </details>
+
+        <details class="py-3 group">
+          <summary class="flex items-center justify-between cursor-pointer font-semibold text-sm">Saya tidak tahu kata laluan anak.<i data-lucide="chevron-down" class="chev w-4 h-4 transition"></i></summary>
+          <p class="mt-2 text-sm text-slate-600 dark:text-slate-300">Buat permohonan reset melalui <a href="https://t.me/Sistem_ID_DELIMa_SKPI_bot" target="_blank" rel="noopener" class="text-blue-600 dark:text-blue-400 underline">bot Telegram sekolah</a> dan ikut arahan di dalam bot. <strong>Catat kata laluan baharu</strong> di tempat selamat supaya tidak terlupa lagi.</p>
+        </details>
+
+        <details class="py-3 group">
+          <summary class="flex items-center justify-between cursor-pointer font-semibold text-sm">Telefon saya sudah ada akaun Gmail saya. Macam mana?<i data-lucide="chevron-down" class="chev w-4 h-4 transition"></i></summary>
+          <p class="mt-2 text-sm text-slate-600 dark:text-slate-300">Tiada masalah. Dalam aplikasi Classroom, tekan gambar profil di penjuru atas, kemudian pilih <strong>Tambah akaun lain</strong> (<em>Add another account</em>) dan log masuk dengan ID DELIMa anak. Lihat <a href="panduan.html#masalah" class="text-blue-600 dark:text-blue-400 underline">panduan</a>.</p>
+        </details>
+
+        <details class="py-3 group">
+          <summary class="flex items-center justify-between cursor-pointer font-semibold text-sm">Saya ada lebih daripada seorang anak di SKPI.<i data-lucide="chevron-down" class="chev w-4 h-4 transition"></i></summary>
+          <p class="mt-2 text-sm text-slate-600 dark:text-slate-300">Setiap anak ada ID DELIMa sendiri. Tambah setiap ID sebagai akaun berasingan dalam aplikasi Classroom, dan tukar akaun dengan menekan gambar profil.</p>
+        </details>
+
+        <details class="py-3 group">
+          <summary class="flex items-center justify-between cursor-pointer font-semibold text-sm">Kelas tidak muncul dalam Classroom.<i data-lucide="chevron-down" class="chev w-4 h-4 transition"></i></summary>
+          <p class="mt-2 text-sm text-slate-600 dark:text-slate-300">Pastikan anda log masuk dengan ID DELIMa (bukan Gmail). Jika masih tiada, minta <strong>kod kelas</strong> daripada guru, kemudian tekan butang <strong>+</strong> dan pilih <strong>Sertai kelas</strong> (<em>Join class</em>).</p>
+        </details>
+
+        <details class="py-3 group">
+          <summary class="flex items-center justify-between cursor-pointer font-semibold text-sm">Rekod anak tidak dijumpai semasa semakan ID.<i data-lucide="chevron-down" class="chev w-4 h-4 transition"></i></summary>
+          <p class="mt-2 text-sm text-slate-600 dark:text-slate-300">Semak semula 12 digit No. MyKid. Murid baharu atau murid pindah masuk mungkin belum didaftarkan. Sila maklumkan kepada guru kelas.</p>
+        </details>
+
+        <details class="py-3 group">
+          <summary class="flex items-center justify-between cursor-pointer font-semibold text-sm">Siapa yang perlu saya hubungi?<i data-lucide="chevron-down" class="chev w-4 h-4 transition"></i></summary>
+          <p class="mt-2 text-sm text-slate-600 dark:text-slate-300">Hubungi <strong>guru kelas</strong> anak terlebih dahulu. Masalah teknikal yang tidak dapat diselesaikan akan dirujuk kepada Penyelaras ICT / DELIMa sekolah.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- Kongsi -->
+    <section class="glass-card rounded-2xl shadow-2xl p-6 sm:p-8 grid grid-cols-1 sm:grid-cols-[auto,1fr] gap-5 items-center">
+      <img src="qr-ibubapa.png" alt="Kod QR Hub Ibu Bapa" class="w-36 h-36 mx-auto rounded-xl bg-white p-2 border border-slate-200">
+      <div class="text-center sm:text-left">
+        <h2 class="font-bold text-slate-800 dark:text-white">Kongsi dengan ibu bapa lain</h2>
+        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Imbas kod QR, atau kongsi pautan ini dalam group WhatsApp kelas.</p>
+        <div class="mt-3 flex flex-col sm:flex-row gap-2">
+          <a id="btnWA" href="#" target="_blank" rel="noopener" class="py-2.5 px-4 bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-xs rounded-xl flex items-center justify-center gap-2"><i data-lucide="message-circle" class="w-4 h-4"></i> Kongsi di WhatsApp</a>
+          <button id="btnSalinLink" type="button" class="py-2.5 px-4 bg-blue-500/10 hover:bg-blue-500/20 border border-blue-300/40 dark:border-blue-700/60 text-blue-700 dark:text-blue-300 font-semibold text-xs rounded-xl flex items-center justify-center gap-2"><i data-lucide="link" class="w-4 h-4"></i> <span id="btnSalinLinkLabel">Salin Pautan</span></button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="w-full text-center py-4 text-xs text-slate-500 dark:text-slate-400 z-10 px-4">
+    <p>Inisiatif SK Pulau Indah untuk ibu bapa. Bukan aplikasi rasmi KPM.</p>
+    <p class="mt-1">Hub Akses Digital dibangunkan oleh <span class="font-semibold text-slate-700 dark:text-slate-300">Sir Fahmi Rahim</span></p>
+  </footer>
+
+  <script>
+    const PAUTAN = 'https://g-43447223.github.io/SSO-DELIMa/ibubapa.html';
+    const $ = id => document.getElementById(id);
+
+    function kemasIkonTema() {
+      const dark = document.documentElement.classList.contains('dark');
+      const ikon = $('themeIcon');
+      ikon.setAttribute('data-lucide', dark ? 'sun' : 'moon');
+      ikon.setAttribute('class', dark ? 'w-4 h-4 text-amber-400' : 'w-4 h-4 text-slate-700');
+      if (window.lucide) lucide.createIcons();
+    }
+    $('themeToggle').addEventListener('click', () => {
+      const dark = document.documentElement.classList.toggle('dark');
+      localStorage.setItem('theme', dark ? 'dark' : 'light');
+      kemasIkonTema();
+    });
+    kemasIkonTema();
+
+    $('btnWA').href = 'https://wa.me/?text=' + encodeURIComponent(
+      'Hub Ibu Bapa DELIMa SK Pulau Indah: semak ID DELIMa anak, reset kata laluan & panduan log masuk Classroom.\n' + PAUTAN);
+
+    $('btnSalinLink').addEventListener('click', () => {
+      const label = $('btnSalinLinkLabel');
+      if (navigator.clipboard) navigator.clipboard.writeText(PAUTAN).then(() => {
+        label.textContent = 'Pautan disalin!';
+        setTimeout(() => label.textContent = 'Salin Pautan', 2000);
+      }).catch(() => {});
+    });
+  </script>
+</body>
+</html>
