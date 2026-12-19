@@ -241,7 +241,27 @@
   <footer class="w-full text-center py-4 text-xs text-slate-500 dark:text-slate-400 z-10 px-4">
     <p>Hak Cipta Terpelihara © SK Pulau Indah | Kementerian Pendidikan Malaysia</p>
     <p class="mt-1">Hub Akses Digital dibangunkan oleh <span class="font-semibold text-slate-700 dark:text-slate-300">Sir Fahmi Rahim</span></p>
+    <p class="mt-2"><button type="button" onclick="tukarKodAkses()" class="inline-flex items-center gap-1 underline hover:text-blue-500"><i data-lucide="key-round" class="w-3 h-3"></i> Tukar / padam kod akses di PC ini</button></p>
   </footer>
+
+  <!-- MODAL KOD AKSES GURU -->
+  <div id="kodModal" role="dialog" aria-modal="true" aria-labelledby="kodTajuk" class="hidden fixed inset-0 bg-slate-950/90 backdrop-blur-md z-[60] flex items-center justify-center p-4">
+    <form id="kodForm" class="bg-white dark:bg-slate-900 border border-blue-500/30 rounded-3xl p-6 max-w-sm w-full text-center shadow-2xl">
+      <div class="w-14 h-14 bg-blue-500/15 border border-blue-500/40 rounded-2xl flex items-center justify-center mx-auto mb-3">
+        <i data-lucide="lock-keyhole" class="w-7 h-7 text-blue-500"></i>
+      </div>
+      <h2 id="kodTajuk" class="text-lg font-bold text-slate-800 dark:text-slate-100">Kod Akses Guru</h2>
+      <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 mb-4">Portal ini mengandungi data murid dan hanya untuk kegunaan guru. Masukkan kod akses daripada Penyelaras ICT.</p>
+      <input id="kodInput" type="password" autocomplete="off" autocapitalize="characters" spellcheck="false" required
+        class="w-full px-3 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-center tracking-[0.3em] font-mono uppercase text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-500"
+        placeholder="••••••••••">
+      <label class="flex items-center justify-center gap-2 mt-3 text-xs text-slate-600 dark:text-slate-300">
+        <input id="kodIngat" type="checkbox" checked class="rounded"> Ingat kod di PC ini
+      </label>
+      <p id="kodRalat" class="hidden mt-3 text-xs font-semibold text-rose-500"></p>
+      <button id="kodHantar" type="submit" class="mt-4 w-full py-2.5 bg-blue-600 hover:bg-blue-500 text-white font-bold text-sm rounded-xl transition">Buka Portal</button>
+    </form>
+  </div>
 
   <!-- MODAL REDIRECT OVERLAY -->
   <div id="redirectModal" role="dialog" aria-modal="true" aria-labelledby="modalNama" class="hidden fixed inset-0 bg-slate-950/80 backdrop-blur-md z-50 flex items-center justify-center p-4">
@@ -305,6 +325,51 @@
     lucide.createIcons();
     
     const GAS_API_URL = "https://script.google.com/macros/s/AKfycbz8UCKh3OyzTbnQ0mirQGSK1QRk9LtLZ05ReWwD4HqYp_oeAFKlrQmV1zv60-8bLZ6KPg/exec";
+
+    // ===== KOD AKSES GURU =====
+    // Data murid hanya dipulangkan oleh Apps Script jika kod akses betul (lihat apps-script/Kunci.gs).
+    const KOD_KEY = 'sso_kod_akses';
+    function getKodAkses() {
+      try { return localStorage.getItem(KOD_KEY) || sessionStorage.getItem(KOD_KEY) || ''; } catch (e) { return ''; }
+    }
+    function simpanKodAkses(kod, ingat) {
+      try {
+        localStorage.removeItem(KOD_KEY); sessionStorage.removeItem(KOD_KEY);
+        (ingat ? localStorage : sessionStorage).setItem(KOD_KEY, kod);
+      } catch (e) {}
+    }
+    function padamKodAkses() {
+      try {
+        localStorage.removeItem(KOD_KEY); sessionStorage.removeItem(KOD_KEY);
+        localStorage.removeItem('sso_log_queue');
+      } catch (e) {}
+    }
+    function tunjukKodModal(mesejRalat) {
+      const modal = document.getElementById('kodModal');
+      const ralat = document.getElementById('kodRalat');
+      const input = document.getElementById('kodInput');
+      if (mesejRalat) { ralat.textContent = mesejRalat; ralat.classList.remove('hidden'); }
+      else ralat.classList.add('hidden');
+      document.getElementById('kodHantar').disabled = false;
+      document.getElementById('kodHantar').textContent = 'Buka Portal';
+      modal.classList.remove('hidden');
+      input.value = '';
+      setTimeout(() => input.focus(), 50);
+    }
+    function tukarKodAkses() {
+      if (!confirm('Padam kod akses yang disimpan di PC ini?')) return;
+      padamKodAkses();
+      location.reload();
+    }
+    document.getElementById('kodForm').addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      const kod = document.getElementById('kodInput').value.trim().toUpperCase();
+      if (!kod) return;
+      simpanKodAkses(kod, document.getElementById('kodIngat').checked);
+      const btn = document.getElementById('kodHantar');
+      btn.disabled = true; btn.textContent = 'Menyemak...';
+      muatDataMurid();
+    });
 
      function queueLogUrl(url) {
        try {
@@ -497,6 +562,15 @@
     })();
 
     window.onload = function() {
+      if (!getKodAkses()) {
+        document.getElementById('tahun').innerHTML = '<option value="">🔒 Masukkan kod akses guru dahulu</option>';
+        tunjukKodModal();
+        return;
+      }
+      muatDataMurid();
+    };
+
+    function muatDataMurid() {
       const tahunSelect = document.getElementById('tahun');
 
       if (!GAS_API_URL || GAS_API_URL.includes("TAMPAL_WEB_APP_URL")) {
@@ -504,12 +578,26 @@
         return;
       }
 
-      fetch(GAS_API_URL)
+      tahunSelect.innerHTML = '<option value="">⏳ Sedang memuatkan data murid...</option>';
+
+      fetch(GAS_API_URL + "?k=" + encodeURIComponent(getKodAkses()))
         .then(response => {
           if (!response.ok) throw new Error("Gagal menyambung ke server");
           return response.json();
         })
         .then(data => {
+          if (data && data.error === 'unauthorized') {
+            padamKodAkses();
+            tahunSelect.innerHTML = '<option value="">🔒 Kod akses tidak sah</option>';
+            tunjukKodModal('Kod akses tidak sah atau telah ditukar. Sila semak dengan Penyelaras ICT.');
+            return;
+          }
+          if (data && data.error === 'not_configured') {
+            tahunSelect.innerHTML = '<option value="">⚠️ Kod akses belum ditetapkan di Apps Script</option>';
+            document.getElementById('kodModal').classList.add('hidden');
+            return;
+          }
+          document.getElementById('kodModal').classList.add('hidden');
           dbData = data;
           tahunSelect.innerHTML = '<option value="">-- Sila Pilih Tahun --</option>';
           
@@ -536,8 +624,11 @@
         .catch(err => {
           console.error("Gagal memuatkan API:", err);
           tahunSelect.innerHTML = '<option value="">❌ Gagal memuatkan data. Sila muat semula laman.</option>';
+          if (!document.getElementById('kodModal').classList.contains('hidden')) {
+            tunjukKodModal('Gagal menyambung ke server. Semak internet dan cuba lagi.');
+          }
         });
-    };
+    }
 
     function saveLastSelection() {
       try {
@@ -864,6 +955,7 @@
 
         // 1. Rekod Log ke Google Sheets
         let logUrl = GAS_API_URL + "?action=log" +
+          "&k=" + encodeURIComponent(getKodAkses()) +
           "&tahun=" + encodeURIComponent(tahun) +
           "&kelas=" + encodeURIComponent(kelas) +
           "&nama=" + encodeURIComponent(nama) +
