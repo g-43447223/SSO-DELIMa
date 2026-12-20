@@ -115,8 +115,16 @@ function logSemakan_(berjaya, tahun, kelas) {
     var ss = bukaSheet_();
     var tab = ss.getSheetByName(SEMAK_TAB_LOG);
     if (!tab) {
-      tab = ss.insertSheet(SEMAK_TAB_LOG);
+      // Letak di HUJUNG supaya tab senarai murid kekal tab pertama
+      // (kod asal portal SSO membaca tab pertama).
+      tab = ss.insertSheet(SEMAK_TAB_LOG, ss.getSheets().length);
       tab.appendRow(['Masa', 'Berjaya', 'Tahun', 'Kelas']);
+    }
+    var semua = ss.getSheets();
+    if (tab.getIndex() !== semua.length) {
+      // Tab log pernah tercipta di depan: alihkan ke hujung.
+      ss.setActiveSheet(tab);
+      ss.moveActiveSheet(semua.length);
     }
     tab.appendRow([new Date(), berjaya ? 'YA' : 'TIDAK', tahun, kelas]);
   } catch (e) {}
