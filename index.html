@@ -371,25 +371,53 @@
       muatDataMurid();
     });
 
-     function queueLogUrl(url) {
-       try {
-         const q = JSON.parse(localStorage.getItem('sso_log_queue') || '[]');
-         if (!q.includes(url)) q.push(url);
-         localStorage.setItem('sso_log_queue', JSON.stringify(q.slice(-50)));
-       } catch (e) {}
-     }
-     function flushLogQueue() {
-       try {
-         const q = JSON.parse(localStorage.getItem('sso_log_queue') || '[]');
-         if (!q.length) return;
-         const remaining = [];
-         q.forEach(u => {
-           fetch(u, { mode: 'no-cors' }).catch(() => { remaining.push(u); });
-         });
-         localStorage.setItem('sso_log_queue', JSON.stringify(remaining));
-       } catch (e) {}
-     }
-    
+    // ===== LOG LUAR TALIAN =====
+    // Kod akses TIDAK disimpan dalam baris gilir; ia ditambah semasa log dihantar.
+    const LOG_KEY = 'sso_log_queue';
+    let sedangFlushLog = false;
+    function buangKodUrl(url) {
+      return url.replace(/([?&])k=[^&]*&?/g, '$1').replace(/[?&]$/, '');
+    }
+    function bacaLogQueue() {
+      try {
+        const q = JSON.parse(localStorage.getItem(LOG_KEY) || '[]');
+        return Array.isArray(q) ? q.map(buangKodUrl) : [];
+      } catch (e) { return []; }
+    }
+    function simpanLogQueue(q) {
+      try {
+        if (q.length) localStorage.setItem(LOG_KEY, JSON.stringify(q.slice(-50)));
+        else localStorage.removeItem(LOG_KEY);
+      } catch (e) {}
+    }
+    function queueLogUrl(url) {
+      const q = bacaLogQueue();
+      q.push(buangKodUrl(url));
+      simpanLogQueue(q);
+    }
+    function hantarLog(url) {
+      return fetch(url + "&k=" + encodeURIComponent(getKodAkses()), { mode: 'no-cors' });
+    }
+    async function flushLogQueue() {
+      const q = bacaLogQueue();
+      simpanLogQueue(q); // bersihkan kod akses daripada log versi lama
+      if (!q.length || !getKodAkses() || sedangFlushLog) return;
+      sedangFlushLog = true;
+      try {
+        for (const u of q) {
+          await hantarLog(u);
+          const baki = bacaLogQueue();
+          const i = baki.indexOf(u);
+          if (i >= 0) baki.splice(i, 1);
+          simpanLogQueue(baki);
+        }
+      } catch (e) {
+        // Masih luar talian: baki log kekal untuk cubaan seterusnya
+      } finally {
+        sedangFlushLog = false;
+      }
+    }
+
     // Reset modal dan form bila kembali ke halaman (elak stuck selepas guna)
     function resetAppState() {
       // Sembunyi modal redirect
@@ -955,7 +983,6 @@
 
         // 1. Rekod Log ke Google Sheets
         let logUrl = GAS_API_URL + "?action=log" +
-          "&k=" + encodeURIComponent(getKodAkses()) +
           "&tahun=" + encodeURIComponent(tahun) +
           "&kelas=" + encodeURIComponent(kelas) +
           "&nama=" + encodeURIComponent(nama) +
@@ -963,8 +990,7 @@
           "&app=" + encodeURIComponent(targetKey) +
           "&source=Web App";
 
-        fetch(logUrl, { mode: 'no-cors' }).then(() => { flushLogQueue(); }).catch(() => { queueLogUrl(logUrl); });
-         flushLogQueue();
+        hantarLog(logUrl).then(() => { flushLogQueue(); }).catch(() => { queueLogUrl(logUrl); });
 
         // 2. Salin e-mel ke papan klip automatik
         if (navigator.clipboard && navigator.clipboard.writeText) {

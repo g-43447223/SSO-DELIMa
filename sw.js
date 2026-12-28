@@ -1,4 +1,4 @@
-const CACHE_NAME = 'skpi-sso-v4';
+const CACHE_NAME = 'skpi-sso-v5';
 const ASSETS = [
   './',
   './index.html',

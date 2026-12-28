@@ -22,24 +22,26 @@ var SEMAK_SHEET_ID = '';          // ID Google Sheet jika skrip ini bukan "bound
 var SEMAK_TAB = [];               // cth: ['Murid'] untuk hadkan tab yang dibaca
 var SEMAK_HAD_GAGAL = 40;         // cubaan gagal dibenarkan dalam tempoh di bawah
 var SEMAK_TEMPOH_SAAT = 600;      // 10 minit
+var SEMAK_HAD_GAGAL_6JAM = 150;   // jumlah cubaan gagal seluruh sistem dalam 6 jam
+var SEMAK_HAD_GAGAL_TARIKH = 5;   // cubaan gagal bagi tarikh lahir yang sama dalam 6 jam
 var SEMAK_TAB_LOG = 'Log Semakan Parent';
 
 function semakIdParent_(mykidMentah) {
   var mykid = String(mykidMentah || '').replace(/\D/g, '');
   if (mykid.length !== 12) return { error: 'format' };
 
-  var cache = CacheService.getScriptCache();
-  var gagal = Number(cache.get('semak_gagal') || 0);
-  if (gagal >= SEMAK_HAD_GAGAL) return { error: 'terlalu_banyak' };
+  // Kira cubaan SEBELUM mencari, supaya permintaan serentak tidak boleh melepasi had.
+  var had = hadSemakan_(mykid);
+  if (!ubahKiraan_(had, 1)) return { error: 'terlalu_banyak' };
 
   var jumpa = cariMurid_(mykid);
   if (!jumpa) {
-    cache.put('semak_gagal', String(gagal + 1), SEMAK_TEMPOH_SAAT);
     Utilities.sleep(1500);
     logSemakan_(false, '', '');
     return { error: 'tiada' };
   }
 
+  ubahKiraan_(had, -1); // berjaya: tidak dikira sebagai cubaan gagal
   logSemakan_(true, jumpa.tahun, jumpa.kelas);
   return {
     ok: true,
@@ -48,6 +50,39 @@ function semakIdParent_(mykidMentah) {
     kelas: jumpa.kelas,
     id: jumpa.id
   };
+}
+
+/**
+ * Had cubaan gagal. Kunci cache mengandungi nombor tempoh, jadi kiraan bermula
+ * semula pada setiap tempoh. Enam digit pertama MyKid ialah tarikh lahir: had
+ * ini menghalang orang yang tahu tarikh lahir murid daripada meneka baki nombor.
+ */
+function hadSemakan_(mykid) {
+  var saat = Math.floor(new Date().getTime() / 1000);
+  var enamJam = 21600; // tempoh maksimum CacheService
+  var t6 = Math.floor(saat / enamJam);
+  return [
+    { kunci: 'semak_g_' + Math.floor(saat / SEMAK_TEMPOH_SAAT), had: SEMAK_HAD_GAGAL, tempoh: SEMAK_TEMPOH_SAAT },
+    { kunci: 'semak_6j_' + t6, had: SEMAK_HAD_GAGAL_6JAM, tempoh: enamJam },
+    { kunci: 'semak_t_' + mykid.slice(0, 6) + '_' + t6, had: SEMAK_HAD_GAGAL_TARIKH, tempoh: enamJam }
+  ];
+}
+
+/** Tambah/tolak semua kiraan. Pulang false (tiada perubahan) jika mana-mana had dicapai. */
+function ubahKiraan_(senarai, beza) {
+  var lock = LockService.getScriptLock();
+  if (!lock.tryLock(10000)) return false;
+  try {
+    var cache = CacheService.getScriptCache();
+    var nilai = senarai.map(function (h) { return Number(cache.get(h.kunci) || 0); });
+    if (beza > 0 && senarai.some(function (h, i) { return nilai[i] >= h.had; })) return false;
+    senarai.forEach(function (h, i) {
+      cache.put(h.kunci, String(Math.max(0, nilai[i] + beza)), h.tempoh);
+    });
+    return true;
+  } finally {
+    lock.releaseLock();
+  }
 }
 
 function bukaSheet_() {

@@ -45,7 +45,9 @@ Link untuk ibu bapa: **https://g-43447223.github.io/SSO-DELIMa/semak.html**
 
 **Perlindungan:**
 - Setiap cubaan gagal dilambatkan 1.5 saat.
-- Selepas 40 cubaan gagal dalam 10 minit, semakan dikunci sementara.
+- Semakan dikunci sementara selepas 40 cubaan gagal dalam 10 minit, atau 150 dalam 6 jam.
+- Selepas 5 cubaan gagal bagi tarikh lahir yang sama, MyKid dengan tarikh lahir itu dikunci sehingga 6 jam. Ini menghalang orang yang tahu tarikh lahir murid daripada meneka baki nombor.
+- Had boleh diubah di bahagian atas `Semak.gs`.
 - Tab **Log Semakan Parent** merekod masa, berjaya/tidak, tahun dan kelas, tanpa MyKid. Guna tab ini untuk lihat berapa ramai ibu bapa guna semakan.
 
 ## Tukar kod
